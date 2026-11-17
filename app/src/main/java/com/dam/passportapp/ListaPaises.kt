@@ -6,6 +6,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.dam.passportapp.adapter.CountryAdapter
 import com.dam.passportapp.databinding.ListaPaisesBinding
 import com.dam.passportapp.model.FilterRegion
 
@@ -23,7 +25,14 @@ class ListaPaises : AppCompatActivity() {
             insets
         }
 
+        initUI()
         initListeners()
+    }
+
+    private fun initUI() {
+        val adapter = CountryAdapter();
+        binding.rvCountries.layoutManager = LinearLayoutManager(this)
+        binding.rvCountries.adapter = adapter;
     }
 
     private fun initListeners() {
