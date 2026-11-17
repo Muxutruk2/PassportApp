@@ -37,7 +37,6 @@ android {
 }
 
 dependencies {
-    implementation(libs.glide)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
