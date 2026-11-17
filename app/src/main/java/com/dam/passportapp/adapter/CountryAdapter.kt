@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.dam.passportapp.R
+import com.dam.passportapp.databinding.ItemPaisBinding
 import com.dam.passportapp.model.Country
 import com.dam.passportapp.model.Flags
 import com.dam.passportapp.viewholder.CountryViewHolder
@@ -28,8 +29,8 @@ class CountryAdapter: RecyclerView.Adapter<CountryViewHolder>() {
         parent: ViewGroup,
         viewType: Int
     ): CountryViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_pais, parent, false);
-        return CountryViewHolder(view);
+        val binding = ItemPaisBinding.inflate(LayoutInflater.from(parent.context), parent, false);
+        return CountryViewHolder(binding);
     }
 
     override fun onBindViewHolder(holder: CountryViewHolder, position: Int) {
