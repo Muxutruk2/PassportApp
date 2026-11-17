@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Brand / Accent Colors (Active filter chip & saved bookmarks) -->
+    <color name="primary_blue">#1976D2</color>
+    <color name="primary_blue_dark">#115293</color>
+    <color name="primary_blue_light">#E3F2FD</color> <!-- Selected "Todas" chip fill -->
+
+    <!-- Backgrounds & Surfaces -->
+    <color name="background_screen">#FAFAFA</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_search_bar">#FFFFFF</color>
+    <color name="surface_placeholder">#E5E5E5</color> <!-- Country flag/image placeholder -->
+
+    <!-- Text Hierarchy -->
+    <color name="text_primary">#1A1A1A</color>     <!-- App title & country names -->
+    <color name="text_secondary">#4A4A4A</color>   <!-- Capital cities & filter labels -->
+    <color name="text_tertiary">#757575</color>    <!-- Continent labels -->
+    <color name="text_hint">#8E8E8E</color>        <!-- "Buscar país..." placeholder -->
+
+    <!-- Icons -->
+    <color name="icon_primary">#212121</color>     <!-- Top bar action icons -->
+    <color name="icon_secondary">#757575</color>   <!-- Search magnifying glass -->
+    <color name="icon_bookmark_active">#1976D2</color>
+    <color name="icon_bookmark_inactive">#BDBDBD</color>
+
+    <!-- Borders & Dividers -->
+    <color name="border_card">#E0E0E0</color>
+    <color name="border_chip_inactive">#D6D6D6</color>
+    <color name="border_chip_active">#1976D2</color>
+    <color name="border_search_bar">#D6D6D6</color>
+    <color name="divider_placeholder">#BDBDBD</color> <!-- Cross lines inside placeholders -->
+</resources>
