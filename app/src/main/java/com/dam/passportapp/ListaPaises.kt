@@ -30,9 +30,9 @@ class ListaPaises : AppCompatActivity() {
     }
 
     private fun initUI() {
-        val adapter = CountryAdapter();
+        val adapter = CountryAdapter()
         binding.rvCountries.layoutManager = LinearLayoutManager(this)
-        binding.rvCountries.adapter = adapter;
+        binding.rvCountries.adapter = adapter
     }
 
     private fun initListeners() {
