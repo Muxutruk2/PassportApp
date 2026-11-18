@@ -1,3 +1,18 @@
 <resources>
     <string name="app_name">PassportApp</string>
+    <string name="app_title">Passport App</string>
+    <string name="everything_filter">Todas</string>
+    <string name="europe_filter">Europa</string>
+    <string name="asia_filter">Asia</string>
+    <string name="africa_filter">Africa</string>
+    <string name="americas_filter">America</string>
+    <string name="polar_filter">Polar</string>
+    <string name="bookmark_alt">Bookmark</string>
+    <string name="capital_label">Capital</string>
+    <string name="region_label">Región</string>
+    <string name="subregion_label">Subregión</string>
+    <string name="population_label">Población</string>
+    <string name="area_label">Superficie</string>
+    <string name="languages_label">Idiomas</string>
+    <string name="currencies_label">Monedas</string>
 </resources>

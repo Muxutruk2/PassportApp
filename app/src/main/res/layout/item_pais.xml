@@ -65,14 +65,13 @@
             tools:text="Asia" />
     </LinearLayout>
 
-    <!-- Bookmark icon, vertically centered on the right -->
     <ImageButton
         android:id="@+id/btnBookmark"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:src="@drawable/bookmark"
-        android:contentDescription="Bookmark"
+        android:contentDescription="@string/bookmark_alt"
         app:tint="?attr/colorPrimary"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"

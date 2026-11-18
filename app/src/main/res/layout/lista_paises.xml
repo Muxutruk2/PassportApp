@@ -5,7 +5,6 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
     tools:context=".ListaPaises">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -34,7 +33,7 @@
                 style="@style/titulo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Passport App"
+                android:text="@string/app_title"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -113,7 +112,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:text="Todas"
+                    android:text="@string/everything_filter"
                     app:checkedIconVisible="false" />
 
                 <com.google.android.material.chip.Chip
@@ -121,7 +120,7 @@
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Europa"
+                    android:text="@string/europe_filter"
                     app:checkedIconVisible="false" />
 
                 <com.google.android.material.chip.Chip
@@ -129,7 +128,7 @@
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Asia"
+                    android:text="@string/asia_filter"
                     app:checkedIconVisible="false" />
 
                 <com.google.android.material.chip.Chip
@@ -137,7 +136,7 @@
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Africa"
+                    android:text="@string/africa_filter"
                     app:checkedIconVisible="false" />
 
                 <com.google.android.material.chip.Chip
@@ -145,7 +144,7 @@
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="America"
+                    android:text="@string/americas_filter"
                     app:checkedIconVisible="false" />
 
                 <com.google.android.material.chip.Chip
@@ -153,7 +152,7 @@
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Polar"
+                    android:text="@string/polar_filter"
                     app:checkedIconVisible="false" />
 
             </com.google.android.material.chip.ChipGroup>
