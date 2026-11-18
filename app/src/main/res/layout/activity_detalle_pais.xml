@@ -55,7 +55,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/tvQuiz"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/bookmark" />
+                app:srcCompat="@drawable/bookmark_inactive" />
 
             <ImageView
                 android:id="@+id/tvQuiz"

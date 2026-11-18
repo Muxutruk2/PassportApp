@@ -9,12 +9,24 @@ import com.dam.passportapp.model.Country
 import com.dam.passportapp.viewholder.CountryViewHolder
 
 class CountryAdapter(
-    private var countries: List<Country> = emptyList()
-): RecyclerView.Adapter<CountryViewHolder>() {
+    private var countries: List<Country> = emptyList(),
+    private val onCountryBookmarked: (Int, String) -> Unit
+) : RecyclerView.Adapter<CountryViewHolder>() {
+    private val bookmarkedCodes = mutableSetOf<String>()
+
     @SuppressLint("NotifyDataSetChanged")
     fun updateCountries(newCountries: List<Country>) {
         countries = newCountries
         notifyDataSetChanged()
+    }
+
+    fun toggleBookmark(position: Int, alphaCode: String) {
+        if (bookmarkedCodes.contains(alphaCode)) {
+            bookmarkedCodes.remove(alphaCode)
+        } else {
+            bookmarkedCodes.add(alphaCode)
+        }
+        notifyItemChanged(position)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CountryViewHolder {
@@ -23,7 +35,9 @@ class CountryAdapter(
     }
 
     override fun onBindViewHolder(holder: CountryViewHolder, position: Int) {
-        holder.bind(countries[position])
+        val country = countries[position]
+        val isBookmarked = bookmarkedCodes.contains(country.alpha2code)
+        holder.bind(country, isBookmarked, onCountryBookmarked)
     }
 
     override fun getItemCount() = countries.size

@@ -15,6 +15,7 @@ import kotlinx.coroutines.launch
 
 class ListaPaises : AppCompatActivity() {
     private lateinit var binding: ListaPaisesBinding
+    private lateinit var adapter: CountryAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         binding = ListaPaisesBinding.inflate(layoutInflater)
@@ -32,7 +33,7 @@ class ListaPaises : AppCompatActivity() {
     }
 
     private fun initUI() {
-        val adapter = CountryAdapter()
+        adapter = CountryAdapter {pos, code -> onCountryBookmarked(pos, code)}
         binding.rvCountries.layoutManager = LinearLayoutManager(this)
         binding.rvCountries.adapter = adapter
 
@@ -44,6 +45,11 @@ class ListaPaises : AppCompatActivity() {
                 e.printStackTrace()
             }
         }
+    }
+
+    private fun onCountryBookmarked(position: Int, alphaCode: String) {
+        adapter.toggleBookmark(position, alphaCode)
+        Log.d("PASSPORTAPP", "Toggled: $alphaCode at position $position")
     }
 
     private fun initListeners() {
