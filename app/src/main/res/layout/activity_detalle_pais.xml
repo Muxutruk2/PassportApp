@@ -41,24 +41,27 @@
                 android:id="@+id/tvHome"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
+                android:contentDescription="@string/home_alt"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/tvBookmark"
+                app:layout_constraintEnd_toStartOf="@id/tvPassport"
                 app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/home" />
 
             <ImageView
-                android:id="@+id/tvBookmark"
+                android:id="@+id/tvPassport"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
+                android:contentDescription="@string/passport_alt"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/tvQuestion"
+                app:layout_constraintEnd_toStartOf="@id/tvQuiz"
                 app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/bookmark" />
 
             <ImageView
-                android:id="@+id/tvQuestion"
+                android:id="@+id/tvQuiz"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
+                android:contentDescription="@string/quiz_alt"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/tvSettings"
                 app:layout_constraintTop_toTopOf="parent"
@@ -68,6 +71,7 @@
                 android:id="@+id/tvSettings"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
+                android:contentDescription="@string/settings_alt"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"

@@ -15,4 +15,8 @@
     <string name="area_label">Superficie</string>
     <string name="languages_label">Idiomas</string>
     <string name="currencies_label">Monedas</string>
+    <string name="home_alt">Ir a la página principal</string>
+    <string name="passport_alt">Mi pasaporte</string>
+    <string name="quiz_alt">Jugar al quiz de países</string>
+    <string name="settings_alt">Configuracíon</string>
 </resources>
