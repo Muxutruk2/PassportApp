@@ -6,10 +6,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.dam.passportapp.adapter.CountryAdapter
 import com.dam.passportapp.databinding.ListaPaisesBinding
 import com.dam.passportapp.model.FilterRegion
+import kotlinx.coroutines.launch
 
 class ListaPaises : AppCompatActivity() {
     private lateinit var binding: ListaPaisesBinding
@@ -33,6 +35,15 @@ class ListaPaises : AppCompatActivity() {
         val adapter = CountryAdapter()
         binding.rvCountries.layoutManager = LinearLayoutManager(this)
         binding.rvCountries.adapter = adapter
+
+        lifecycleScope.launch {
+            try {
+                val countryList = RetrofitClient.apiService.getCountries()
+                adapter.updateCountries(countryList)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
     }
 
     private fun initListeners() {
