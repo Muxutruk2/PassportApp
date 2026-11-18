@@ -1,17 +1,17 @@
 package com.dam.passportapp.model
 
-enum class FilterRegion(name: String) {
-    Todas("Todas"),
-    Europa("Europe"),
-    Asia("Asia"),
-    Africa("Africa"),
-    America("Americas"),
-    Polar("Polar");
+enum class FilterRegion(val filter: String) {
+    Todas(filter = "Todas"),
+    Europa(filter = "Europe"),
+    Asia(filter = "Asia"),
+    Africa(filter = "Africa"),
+    America(filter = "Americas"),
+    Polar(filter = "Polar");
 
-    fun matches(filterRegion: FilterRegion, country: Country) {
-        when (filterRegion) {
+    fun matches(country: Country): Boolean {
+        return when (this) {
             Todas -> true
-            else -> country.region.equals(filterRegion.name)
+            else -> country.region == this.filter
         }
     }
 }

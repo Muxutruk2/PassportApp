@@ -2,6 +2,9 @@ package com.dam.passportapp
 
 import android.os.Bundle
 import android.util.Log
+import android.view.View
+import android.widget.SearchView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -10,12 +13,20 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.dam.passportapp.adapter.CountryAdapter
 import com.dam.passportapp.databinding.ListaPaisesBinding
+import com.dam.passportapp.model.Country
 import com.dam.passportapp.model.FilterRegion
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class ListaPaises : AppCompatActivity() {
     private lateinit var binding: ListaPaisesBinding
-    private lateinit var adapter: CountryAdapter
+    val adapter = CountryAdapter()
+    var countryList: List<Country> = emptyList()
+    var selectedRegion: FilterRegion = FilterRegion.Todas;
+
+    private var noResultsJob: Job? = null
+    private var currentToast: Toast? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         binding = ListaPaisesBinding.inflate(layoutInflater)
@@ -33,17 +44,19 @@ class ListaPaises : AppCompatActivity() {
     }
 
     private fun initUI() {
-        adapter = CountryAdapter {pos, code -> onCountryBookmarked(pos, code)}
         binding.rvCountries.layoutManager = LinearLayoutManager(this)
         binding.rvCountries.adapter = adapter
+        binding.progressBar.visibility = View.VISIBLE;
 
         lifecycleScope.launch {
             try {
-                val countryList = RetrofitClient.apiService.getCountries()
+                countryList = RetrofitClient.apiService.getCountries()
                 adapter.updateCountries(countryList)
             } catch (e: Exception) {
-                e.printStackTrace()
+                Toast.makeText(this@ListaPaises, "API Error: ${e.message}", Toast.LENGTH_LONG).show();
+                Log.d("PASSPORTAPP", e.toString())
             }
+            binding.progressBar.visibility = View.GONE;
         }
     }
 
@@ -54,10 +67,11 @@ class ListaPaises : AppCompatActivity() {
 
     private fun initListeners() {
         val chipGroup = binding.cgRegiones
+        val search = binding.svSearch
 
         chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
             val selectedId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
-            val selectedRegion: FilterRegion = when (selectedId) {
+            selectedRegion = when (selectedId) {
                 R.id.chipTodas -> FilterRegion.Todas
                 R.id.chipEuropa -> FilterRegion.Europa
                 R.id.chipAsia -> FilterRegion.Asia
@@ -68,7 +82,58 @@ class ListaPaises : AppCompatActivity() {
             }
 
             Log.d("PASSPORTAPP", "Region: $selectedRegion")
+
+            filterCountries(search.query?.toString().orEmpty(), immediateToast = true)
         }
 
+        search.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextChange(p0: String?): Boolean {
+                filterCountries(p0.orEmpty(), immediateToast = false)
+                return true
+            }
+
+            override fun onQueryTextSubmit(p0: String?): Boolean {
+                filterCountries(p0.orEmpty(), immediateToast = true)
+                search.clearFocus()
+                return true
+            }
+        })
+    }
+
+    fun filterCountries(query: String, immediateToast: Boolean = false) {
+        val filteredList = countryList.filter { c -> countryMatches(c, query) }
+        adapter.updateCountries(filteredList)
+
+        noResultsJob?.cancel()
+
+        if (filteredList.isEmpty()) {
+            noResultsJob = lifecycleScope.launch {
+                if (!immediateToast) {
+                    delay(500L)
+                }
+                showNoResultsToast()
+            }
+        }
+    }
+
+    private fun showNoResultsToast() {
+        currentToast?.cancel()
+        currentToast = Toast.makeText(
+            this,
+            "No countries found",
+            Toast.LENGTH_SHORT
+        )
+        currentToast?.show()
+    }
+
+    fun countryMatches(c: Country, query: String): Boolean {
+        val query = query.toString().trim()
+        val region = c.region.trim()
+        val name = c.name.trim()
+        val stringMatches = query.isBlank() ||
+                region.contains(query, ignoreCase = true) ||
+                name.contains(query, ignoreCase = true)
+        val regionMatches = selectedRegion.matches(c)
+        return stringMatches && regionMatches && c.name != "Israel"
     }
 }
