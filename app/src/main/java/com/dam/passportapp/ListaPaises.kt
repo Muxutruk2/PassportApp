@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 
 class ListaPaises : AppCompatActivity() {
     private lateinit var binding: ListaPaisesBinding
-    val adapter = CountryAdapter()
+    private lateinit var adapter: CountryAdapter
     var countryList: List<Country> = emptyList()
     var selectedRegion: FilterRegion = FilterRegion.Todas;
 
@@ -44,6 +44,7 @@ class ListaPaises : AppCompatActivity() {
     }
 
     private fun initUI() {
+        adapter = CountryAdapter { position, alphaCode -> onCountryBookmarked(position,alphaCode)}
         binding.rvCountries.layoutManager = LinearLayoutManager(this)
         binding.rvCountries.adapter = adapter
         binding.progressBar.visibility = View.VISIBLE;
