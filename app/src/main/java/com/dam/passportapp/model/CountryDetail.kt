@@ -1,6 +1,10 @@
 package com.dam.passportapp.model
 
+import com.google.gson.annotations.SerializedName
+
 data class CountryDetail(
+    @SerializedName("alpha2Code")
+    val alpha2code: String,
     val flags: Flags,
     val name: String,
     val nativeName: String,
