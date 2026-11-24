@@ -1,5 +1,6 @@
 package com.dam.passportapp
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -45,7 +46,11 @@ class ListaPaises : AppCompatActivity() {
     }
 
     private fun initUI() {
-        adapter = CountryAdapter { position, alphaCode -> onCountryBookmarked(position,alphaCode)}
+        adapter = CountryAdapter(
+            onCountryBookmarked = ::onCountryBookmarked,
+            onCountryClicked = ::onCountryClicked
+        )
+
         binding.rvCountries.layoutManager = LinearLayoutManager(this)
         binding.rvCountries.adapter = adapter
         binding.progressBar.visibility = View.VISIBLE
@@ -55,7 +60,8 @@ class ListaPaises : AppCompatActivity() {
                 countryList = RetrofitClient.apiService.getCountries()
                 adapter.updateCountries(countryList)
             } catch (e: Exception) {
-                Toast.makeText(this@ListaPaises, "API Error: ${e.message}", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@ListaPaises, "API Error: ${e.message}", Toast.LENGTH_LONG)
+                    .show()
                 Log.d("PASSPORTAPP", e.toString())
             }
             binding.progressBar.visibility = View.GONE
@@ -65,6 +71,12 @@ class ListaPaises : AppCompatActivity() {
     private fun onCountryBookmarked(position: Int, alphaCode: String) {
         adapter.toggleBookmark(position, alphaCode)
         Log.d("PASSPORTAPP", "Toggled: $alphaCode at position $position")
+    }
+
+    private fun onCountryClicked(alphaCode: String) {
+        val intent = Intent(this, DetallePais::class.java)
+        intent.putExtra(DetallePais.EXTRA_CODE, alphaCode);
+        startActivity(intent)
     }
 
     private fun initListeners() {
@@ -116,7 +128,7 @@ class ListaPaises : AppCompatActivity() {
                 showNoResultsToast()
             }
         }
-    }   
+    }
 
     private fun showNoResultsToast() {
         currentToast?.cancel()

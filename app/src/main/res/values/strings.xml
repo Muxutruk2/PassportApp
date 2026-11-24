@@ -19,4 +19,6 @@
     <string name="passport_alt">Mi pasaporte</string>
     <string name="quiz_alt">Jugar al quiz de países</string>
     <string name="settings_alt">Configuracíon</string>
+    <string name="population">%1$d habitantes</string>
+    <string name="area">%1$d km²</string>
 </resources>

@@ -82,8 +82,7 @@
         <ImageView
             android:id="@+id/imgFlag"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            tools:layout_height="200dp"
+            android:layout_height="200dp"
             android:layout_marginTop="15dp"
             android:contentDescription="@null"
             android:scaleType="centerCrop"
@@ -93,16 +92,17 @@
             tools:background="?attr/colorSurfaceVariant" />
 
         <LinearLayout
+            android:id="@+id/linearLayout"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
             android:layout_marginTop="10dp"
+            android:orientation="vertical"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/imgFlag">
 
             <TextView
-                android:id="@+id/txtCountry"
+                android:id="@+id/tvCountry"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
@@ -112,7 +112,7 @@
                 tools:text="Afghanistan" />
 
             <TextView
-                android:id="@+id/txtNativeName"
+                android:id="@+id/tvNativeName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
@@ -126,13 +126,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginTop="5dp"
-                android:background="@android:color/darker_gray"/>
+                android:background="@android:color/darker_gray" />
 
             <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:columnCount="2"
-                android:layout_marginTop="5dp">
+                android:layout_marginTop="5dp"
+                android:columnCount="2">
 
                 <TextView
                     android:layout_width="0dp"
@@ -141,7 +141,9 @@
                     android:text="@string/capital_label"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="?attr/colorOnSurfaceVariant" />
+
                 <TextView
+                    android:id="@+id/tvCapital"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
@@ -157,7 +159,9 @@
                     android:text="@string/region_label"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="?attr/colorOnSurfaceVariant" />
+
                 <TextView
+                    android:id="@+id/tvRegion"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
@@ -174,7 +178,9 @@
                     android:text="@string/subregion_label"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="?attr/colorOnSurfaceVariant" />
+
                 <TextView
+                    android:id="@+id/tvSubregion"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
@@ -191,7 +197,9 @@
                     android:text="@string/population_label"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="?attr/colorOnSurfaceVariant" />
+
                 <TextView
+                    android:id="@+id/tvPopulation"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
@@ -208,7 +216,9 @@
                     android:text="@string/area_label"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="?attr/colorOnSurfaceVariant" />
+
                 <TextView
+                    android:id="@+id/tvArea"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
@@ -225,7 +235,9 @@
                     android:text="@string/languages_label"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="?attr/colorOnSurfaceVariant" />
+
                 <TextView
+                    android:id="@+id/tvLanguages"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
@@ -242,7 +254,9 @@
                     android:text="@string/currencies_label"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="?attr/colorOnSurfaceVariant" />
+
                 <TextView
+                    android:id="@+id/tvCurrencies"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
@@ -253,6 +267,15 @@
             </GridLayout>
 
         </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clHeader" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

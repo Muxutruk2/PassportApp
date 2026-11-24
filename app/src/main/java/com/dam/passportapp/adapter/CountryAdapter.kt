@@ -10,7 +10,8 @@ import com.dam.passportapp.viewholder.CountryViewHolder
 
 class CountryAdapter(
     private var countries: List<Country> = emptyList(),
-    private val onCountryBookmarked: (Int, String) -> Unit
+    private val onCountryBookmarked: (Int, String) -> Unit,
+    private val onCountryClicked: (String) -> Unit
 ) : RecyclerView.Adapter<CountryViewHolder>() {
     private val bookmarkedCodes = mutableSetOf<String>()
 
@@ -37,7 +38,7 @@ class CountryAdapter(
     override fun onBindViewHolder(holder: CountryViewHolder, position: Int) {
         val country = countries[position]
         val isBookmarked = bookmarkedCodes.contains(country.alpha2code)
-        holder.bind(country, isBookmarked, onCountryBookmarked)
+        holder.bind(country, isBookmarked, onCountryBookmarked, onCountryClicked)
     }
 
     override fun getItemCount() = countries.size
