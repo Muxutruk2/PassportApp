@@ -14,6 +14,7 @@ import com.bumptech.glide.Glide
 import com.dam.passportapp.databinding.ActivityDetallePaisBinding
 import com.dam.passportapp.model.CountryDetail
 import kotlinx.coroutines.launch
+import java.text.NumberFormat
 
 class DetallePais : AppCompatActivity() {
 
@@ -56,13 +57,20 @@ class DetallePais : AppCompatActivity() {
                 }
             } catch (e: Exception) {
                 Toast.makeText(this@DetallePais, "API Error: ${e.message}", Toast.LENGTH_LONG).show()
-                Log.d("PASSPORTAPP", e.toString())
+                Log.e("PASSPORTAPP", e.toString())
+                e.printStackTrace()
             }
             binding.progressBar.visibility = View.GONE
         }
     }
 
     fun showData(c: CountryDetail) {
+        val numberFormat = NumberFormat.getNumberInstance().apply {
+            maximumFractionDigits = 2
+        }
+
+        val formattedNumber = numberFormat.format(c.area)
+
         Glide.with(binding.root).load(c.flags.png).error(R.drawable.no_image).into(binding.imgFlag)
         binding.tvCountry.text = c.name
         binding.tvNativeName.text = c.nativeName
@@ -70,7 +78,7 @@ class DetallePais : AppCompatActivity() {
         binding.tvRegion.text = c.region
         binding.tvSubregion.text = c.subregion
         binding.tvPopulation.text = getString(R.string.population, c.population)
-        binding.tvArea.text = getString(R.string.area, c.area)
+        binding.tvArea.text = getString(R.string.area, formattedNumber)
         binding.tvLanguages.text = c.languages.joinToString { l -> l.name }
         binding.tvCurrencies.text = c.currencies.joinToString { c -> "${c.name} (${c.symbol})" }
     }
