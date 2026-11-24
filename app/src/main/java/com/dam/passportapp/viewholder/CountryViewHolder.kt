@@ -6,8 +6,13 @@ import com.dam.passportapp.R
 import com.dam.passportapp.databinding.ItemPaisBinding
 import com.dam.passportapp.model.Country
 
-class CountryViewHolder(val binding: ItemPaisBinding): RecyclerView.ViewHolder(binding.root) {
-    fun bind(item: Country, isBookmarked: Boolean, onCountryBookmarked: (Int, String) -> Unit, onCountryClicked: (String) -> Unit) {
+class CountryViewHolder(val binding: ItemPaisBinding) : RecyclerView.ViewHolder(binding.root) {
+    fun bind(
+        item: Country,
+        isBookmarked: Boolean,
+        onCountryBookmarked: (Country, Boolean) -> Unit,
+        onCountryClicked: (String) -> Unit
+    ) {
         Glide.with(binding.root)
             .load(item.flags.png)
             .placeholder(R.drawable.loading_image)
@@ -29,10 +34,7 @@ class CountryViewHolder(val binding: ItemPaisBinding): RecyclerView.ViewHolder(b
         }
 
         binding.btnBookmark.setOnClickListener {
-            val currentPos = bindingAdapterPosition
-            if (currentPos != RecyclerView.NO_POSITION) {
-                onCountryBookmarked(currentPos, item.alpha2code)
-            }
+            onCountryBookmarked(item, isBookmarked)
         }
     }
 }

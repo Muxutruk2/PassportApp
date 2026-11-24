@@ -21,4 +21,6 @@
     <string name="settings_alt">Configuracíon</string>
     <string name="population">%1$d habitantes</string>
     <string name="area">%1$s km²</string>
+    <string name="bookmark_remove">Quitar de marcadores</string>
+    <string name="bookmark_add">Añadir a marcadores</string>
 </resources>

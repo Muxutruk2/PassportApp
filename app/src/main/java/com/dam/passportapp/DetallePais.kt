@@ -1,6 +1,5 @@
 package com.dam.passportapp
 
-import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -9,8 +8,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
+import com.dam.passportapp.database.AppDatabase
+import com.dam.passportapp.database.BookmarkDao
+import com.dam.passportapp.database.toEntity
 import com.dam.passportapp.databinding.ActivityDetallePaisBinding
 import com.dam.passportapp.model.CountryDetail
 import kotlinx.coroutines.launch
@@ -22,6 +25,8 @@ class DetallePais : AppCompatActivity() {
         const val EXTRA_CODE = "COUNTRY_CODE";
     }
     private lateinit var binding: ActivityDetallePaisBinding
+    private lateinit var bookmarkDao: BookmarkDao
+    private var isBookmarked = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         binding = ActivityDetallePaisBinding.inflate(layoutInflater)
@@ -33,6 +38,8 @@ class DetallePais : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        bookmarkDao = AppDatabase.getDatabase(this).bookmarkDao()
 
         initUI()
         initListeners()
@@ -47,20 +54,50 @@ class DetallePais : AppCompatActivity() {
 
         if (code == null) {
             Log.d("PASSPORTAPP", "DetallePais: No code")
+            return;
         }
 
         lifecycleScope.launch {
             try {
-                if (code != null) {
-                    var countryDetail = RetrofitClient.apiService.getCountry(code)
-                    showData(countryDetail)
-                }
+                var countryDetail = RetrofitClient.apiService.getCountry(code)
+                showData(countryDetail)
+                initFavorite(countryDetail)
             } catch (e: Exception) {
                 Toast.makeText(this@DetallePais, "API Error: ${e.message}", Toast.LENGTH_LONG).show()
                 Log.e("PASSPORTAPP", e.toString())
                 e.printStackTrace()
             }
             binding.progressBar.visibility = View.GONE
+        }
+    }
+
+    fun initFavorite(countryDetail: CountryDetail) {
+        lifecycleScope.launch {
+            isBookmarked = bookmarkDao.getBookmark(countryDetail.alpha2code) != null
+            updateBookmarkIcon()
+            binding.fabBookmark.isVisible = true
+        }
+        binding.fabBookmark.setOnClickListener {
+            lifecycleScope.launch {
+                if (isBookmarked) {
+                    bookmarkDao.delete(countryDetail.toEntity())
+                } else {
+                    bookmarkDao.insert(countryDetail.toEntity())
+                }
+                isBookmarked = !isBookmarked
+                updateBookmarkIcon()
+            }
+        }
+    }
+
+    private fun updateBookmarkIcon() {
+        if (isBookmarked) {
+            binding.fabBookmark.setImageResource(R.drawable.bookmark_active)
+            binding.fabBookmark.contentDescription =
+                getString(R.string.bookmark_remove)
+        } else {
+            binding.fabBookmark.setImageResource(R.drawable.bookmark_inactive)
+            binding.fabBookmark.contentDescription = getString(R.string.bookmark_add)
         }
     }
 

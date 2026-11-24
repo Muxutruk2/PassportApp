@@ -13,6 +13,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.dam.passportapp.adapter.CountryAdapter
+import com.dam.passportapp.database.AppDatabase
+import com.dam.passportapp.database.BookmarkDao
+import com.dam.passportapp.database.toEntity
 import com.dam.passportapp.databinding.ListaPaisesBinding
 import com.dam.passportapp.model.Country
 import com.dam.passportapp.model.FilterRegion
@@ -25,10 +28,13 @@ class ListaPaises : AppCompatActivity() {
     private lateinit var binding: ListaPaisesBinding
     private lateinit var adapter: CountryAdapter
     var countryList: List<Country> = emptyList()
+    var bookmarkedCountries: List<String> = emptyList()
     var selectedRegion: FilterRegion = FilterRegion.Todas
 
     private var noResultsJob: Job? = null
     private var currentToast: Toast? = null
+
+    private lateinit var bookmarkDao: BookmarkDao
 
     override fun onCreate(savedInstanceState: Bundle?) {
         binding = ListaPaisesBinding.inflate(layoutInflater)
@@ -41,8 +47,19 @@ class ListaPaises : AppCompatActivity() {
             insets
         }
 
+        bookmarkDao = AppDatabase.getDatabase(this).bookmarkDao()
+
         initUI()
         initListeners()
+        initBookmarks()
+    }
+
+    private fun initBookmarks() {
+        lifecycleScope.launch {
+            bookmarkDao.getBookmarkedIds().collect { ids ->
+                adapter.updateBookmarks(ids.toSet())
+            }
+        }
     }
 
     private fun initUI() {
@@ -68,9 +85,18 @@ class ListaPaises : AppCompatActivity() {
         }
     }
 
-    private fun onCountryBookmarked(position: Int, alphaCode: String) {
-        adapter.toggleBookmark(position, alphaCode)
-        Log.d("PASSPORTAPP", "Toggled: $alphaCode at position $position")
+    private fun onCountryBookmarked(country: Country, isBookmarked: Boolean) {
+        lifecycleScope.launch {
+            if (isBookmarked) {
+                bookmarkDao.delete(country.toEntity())
+            } else {
+                bookmarkDao.insert(country.toEntity())
+            }
+
+            initBookmarks()
+        }
+
+        Log.d("PASSPORTAPP", "Toggled: ${country.name}")
     }
 
     private fun onCountryClicked(alphaCode: String) {

@@ -5,11 +5,10 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.dam.passportapp.model.Country
 import com.dam.passportapp.model.CountryDetail
-import com.dam.passportapp.model.Flags
 import kotlin.String
 
-@Entity(tableName = "favorite_table")
-data class FavoriteEntity(
+@Entity(tableName = "bookmark_table")
+data class BookmarkEntity(
     @PrimaryKey
     @ColumnInfo(name = "alpha") val alpha2code: String,
     @ColumnInfo(name = "name") val name: String,
@@ -18,7 +17,7 @@ data class FavoriteEntity(
     @ColumnInfo(name = "flags") val flag: String?,
 )
 
-fun Country.toEntity() = FavoriteEntity(
+fun Country.toEntity() = BookmarkEntity(
     alpha2code = alpha2code,
     name = name,
     capital = capital,
@@ -26,7 +25,7 @@ fun Country.toEntity() = FavoriteEntity(
     flag = flags.png,
 )
 
-fun CountryDetail.toEntity() = FavoriteEntity(
+fun CountryDetail.toEntity() = BookmarkEntity(
     alpha2code = alpha2code,
     name = name,
     capital = capital,

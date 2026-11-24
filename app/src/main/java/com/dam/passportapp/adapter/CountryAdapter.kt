@@ -7,27 +7,17 @@ import androidx.recyclerview.widget.RecyclerView
 import com.dam.passportapp.databinding.ItemPaisBinding
 import com.dam.passportapp.model.Country
 import com.dam.passportapp.viewholder.CountryViewHolder
-
+@SuppressLint("NotifyDataSetChanged")
 class CountryAdapter(
     private var countries: List<Country> = emptyList(),
-    private val onCountryBookmarked: (Int, String) -> Unit,
+    private val onCountryBookmarked: (Country, Boolean) -> Unit,
     private val onCountryClicked: (String) -> Unit
 ) : RecyclerView.Adapter<CountryViewHolder>() {
-    private val bookmarkedCodes = mutableSetOf<String>()
+    private var bookmarkedCodes = setOf<String>()
 
-    @SuppressLint("NotifyDataSetChanged")
     fun updateCountries(newCountries: List<Country>) {
         countries = newCountries
         notifyDataSetChanged()
-    }
-
-    fun toggleBookmark(position: Int, alphaCode: String) {
-        if (bookmarkedCodes.contains(alphaCode)) {
-            bookmarkedCodes.remove(alphaCode)
-        } else {
-            bookmarkedCodes.add(alphaCode)
-        }
-        notifyItemChanged(position)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CountryViewHolder {
@@ -41,5 +31,11 @@ class CountryAdapter(
         holder.bind(country, isBookmarked, onCountryBookmarked, onCountryClicked)
     }
 
+    fun updateBookmarks(bookmarks: Set<String>) {
+        bookmarkedCodes = bookmarks
+        notifyDataSetChanged()
+    }
+
     override fun getItemCount() = countries.size
+
 }
