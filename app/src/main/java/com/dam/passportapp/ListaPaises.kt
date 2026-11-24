@@ -18,12 +18,13 @@ import com.dam.passportapp.model.FilterRegion
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 class ListaPaises : AppCompatActivity() {
     private lateinit var binding: ListaPaisesBinding
     private lateinit var adapter: CountryAdapter
     var countryList: List<Country> = emptyList()
-    var selectedRegion: FilterRegion = FilterRegion.Todas;
+    var selectedRegion: FilterRegion = FilterRegion.Todas
 
     private var noResultsJob: Job? = null
     private var currentToast: Toast? = null
@@ -47,17 +48,17 @@ class ListaPaises : AppCompatActivity() {
         adapter = CountryAdapter { position, alphaCode -> onCountryBookmarked(position,alphaCode)}
         binding.rvCountries.layoutManager = LinearLayoutManager(this)
         binding.rvCountries.adapter = adapter
-        binding.progressBar.visibility = View.VISIBLE;
+        binding.progressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
             try {
                 countryList = RetrofitClient.apiService.getCountries()
                 adapter.updateCountries(countryList)
             } catch (e: Exception) {
-                Toast.makeText(this@ListaPaises, "API Error: ${e.message}", Toast.LENGTH_LONG).show();
+                Toast.makeText(this@ListaPaises, "API Error: ${e.message}", Toast.LENGTH_LONG).show()
                 Log.d("PASSPORTAPP", e.toString())
             }
-            binding.progressBar.visibility = View.GONE;
+            binding.progressBar.visibility = View.GONE
         }
     }
 
@@ -110,12 +111,12 @@ class ListaPaises : AppCompatActivity() {
         if (filteredList.isEmpty()) {
             noResultsJob = lifecycleScope.launch {
                 if (!immediateToast) {
-                    delay(500L)
+                    delay(500L.milliseconds)
                 }
                 showNoResultsToast()
             }
         }
-    }
+    }   
 
     private fun showNoResultsToast() {
         currentToast?.cancel()
