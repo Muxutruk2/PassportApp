@@ -23,4 +23,19 @@
     <string name="area">%1$s km²</string>
     <string name="bookmark_remove">Quitar de marcadores</string>
     <string name="bookmark_add">Añadir a marcadores</string>
+
+    <!-- Mi pasaporte -->
+    <plurals name="visited_summary">
+        <item quantity="one">Has visitado %1$d país</item>
+        <item quantity="other">Has visitado %1$d países</item>
+    </plurals>
+    <string name="no_note">Sin nota</string>
+    <string name="empty_passport">Aún no has visitado ningún país</string>
+    <string name="edit_note_alt">Editar nota</string>
+    <string name="delete_country_alt">Quitar del pasaporte</string>
+    <string name="country_removed">%1$s eliminado de tu pasaporte</string>
+    <string name="note_dialog_title">Nota de viaje</string>
+    <string name="note_hint">Escribe tu nota…</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
 </resources>

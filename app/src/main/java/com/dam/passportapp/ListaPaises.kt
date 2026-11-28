@@ -1,5 +1,7 @@
 package com.dam.passportapp
 
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -14,15 +16,15 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.dam.passportapp.adapter.CountryAdapter
 import com.dam.passportapp.database.AppDatabase
-import com.dam.passportapp.database.BookmarkDao
+import com.dam.passportapp.database.VisitedCountryDao
 import com.dam.passportapp.database.toEntity
 import com.dam.passportapp.databinding.ListaPaisesBinding
 import com.dam.passportapp.model.Country
 import com.dam.passportapp.model.FilterRegion
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.time.Duration.Companion.milliseconds
 
 class ListaPaises : AppCompatActivity() {
     private lateinit var binding: ListaPaisesBinding
@@ -34,7 +36,7 @@ class ListaPaises : AppCompatActivity() {
     private var noResultsJob: Job? = null
     private var currentToast: Toast? = null
 
-    private lateinit var bookmarkDao: BookmarkDao
+    private lateinit var visitedDao: VisitedCountryDao
 
     override fun onCreate(savedInstanceState: Bundle?) {
         binding = ListaPaisesBinding.inflate(layoutInflater)
@@ -47,7 +49,7 @@ class ListaPaises : AppCompatActivity() {
             insets
         }
 
-        bookmarkDao = AppDatabase.getDatabase(this).bookmarkDao()
+        visitedDao = AppDatabase.getDatabase(this).visitedCountryDao()
 
         initUI()
         initListeners()
@@ -56,17 +58,20 @@ class ListaPaises : AppCompatActivity() {
 
     private fun initBookmarks() {
         lifecycleScope.launch {
-            bookmarkDao.getBookmarkedIds().collect { ids ->
-                adapter.updateBookmarks(ids.toSet())
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                visitedDao.getVisitedCodes().collect { codes ->
+                    adapter.updateBookmarks(codes.toSet())
+                }
             }
         }
     }
 
     private fun initUI() {
-        adapter = CountryAdapter(
-            onCountryBookmarked = ::onCountryBookmarked,
-            onCountryClicked = ::onCountryClicked
-        )
+        adapter =
+                CountryAdapter(
+                        onCountryBookmarked = ::onCountryBookmarked,
+                        onCountryClicked = ::onCountryClicked
+                )
 
         binding.rvCountries.layoutManager = LinearLayoutManager(this)
         binding.rvCountries.adapter = adapter
@@ -78,7 +83,7 @@ class ListaPaises : AppCompatActivity() {
                 adapter.updateCountries(countryList)
             } catch (e: Exception) {
                 Toast.makeText(this@ListaPaises, "API Error: ${e.message}", Toast.LENGTH_LONG)
-                    .show()
+                        .show()
                 Log.d("PASSPORTAPP", e.toString())
             }
             binding.progressBar.visibility = View.GONE
@@ -88,12 +93,10 @@ class ListaPaises : AppCompatActivity() {
     private fun onCountryBookmarked(country: Country, isBookmarked: Boolean) {
         lifecycleScope.launch {
             if (isBookmarked) {
-                bookmarkDao.delete(country.toEntity())
+                visitedDao.delete(country.toEntity())
             } else {
-                bookmarkDao.insert(country.toEntity())
+                visitedDao.insert(country.toEntity())
             }
-
-            initBookmarks()
         }
 
         Log.d("PASSPORTAPP", "Toggled: ${country.name}")
@@ -101,7 +104,7 @@ class ListaPaises : AppCompatActivity() {
 
     private fun onCountryClicked(alphaCode: String) {
         val intent = Intent(this, DetallePais::class.java)
-        intent.putExtra(DetallePais.EXTRA_CODE, alphaCode);
+        intent.putExtra(DetallePais.EXTRA_CODE, alphaCode)
         startActivity(intent)
     }
 
@@ -109,35 +112,42 @@ class ListaPaises : AppCompatActivity() {
         val chipGroup = binding.cgRegiones
         val search = binding.svSearch
 
+        binding.tvPassport.setOnClickListener {
+            startActivity(Intent(this, MiPasaporte::class.java))
+        }
+
         chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
             val selectedId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
-            selectedRegion = when (selectedId) {
-                R.id.chipTodas -> FilterRegion.Todas
-                R.id.chipEuropa -> FilterRegion.Europa
-                R.id.chipAsia -> FilterRegion.Asia
-                R.id.chipAfrica -> FilterRegion.Africa
-                R.id.chipAmerica -> FilterRegion.America
-                R.id.chipPolar -> FilterRegion.Polar
-                else -> FilterRegion.Todas
-            }
+            selectedRegion =
+                    when (selectedId) {
+                        R.id.chipTodas -> FilterRegion.Todas
+                        R.id.chipEuropa -> FilterRegion.Europa
+                        R.id.chipAsia -> FilterRegion.Asia
+                        R.id.chipAfrica -> FilterRegion.Africa
+                        R.id.chipAmerica -> FilterRegion.America
+                        R.id.chipPolar -> FilterRegion.Polar
+                        else -> FilterRegion.Todas
+                    }
 
             Log.d("PASSPORTAPP", "Region: $selectedRegion")
 
             filterCountries(search.query?.toString().orEmpty(), immediateToast = true)
         }
 
-        search.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
-            override fun onQueryTextChange(p0: String?): Boolean {
-                filterCountries(p0.orEmpty(), immediateToast = false)
-                return true
-            }
+        search.setOnQueryTextListener(
+                object : SearchView.OnQueryTextListener {
+                    override fun onQueryTextChange(p0: String?): Boolean {
+                        filterCountries(p0.orEmpty(), immediateToast = false)
+                        return true
+                    }
 
-            override fun onQueryTextSubmit(p0: String?): Boolean {
-                filterCountries(p0.orEmpty(), immediateToast = true)
-                search.clearFocus()
-                return true
-            }
-        })
+                    override fun onQueryTextSubmit(p0: String?): Boolean {
+                        filterCountries(p0.orEmpty(), immediateToast = true)
+                        search.clearFocus()
+                        return true
+                    }
+                }
+        )
     }
 
     fun filterCountries(query: String, immediateToast: Boolean = false) {
@@ -147,22 +157,19 @@ class ListaPaises : AppCompatActivity() {
         noResultsJob?.cancel()
 
         if (filteredList.isEmpty()) {
-            noResultsJob = lifecycleScope.launch {
-                if (!immediateToast) {
-                    delay(500L.milliseconds)
-                }
-                showNoResultsToast()
-            }
+            noResultsJob =
+                    lifecycleScope.launch {
+                        if (!immediateToast) {
+                            delay(500L.milliseconds)
+                        }
+                        showNoResultsToast()
+                    }
         }
     }
 
     private fun showNoResultsToast() {
         currentToast?.cancel()
-        currentToast = Toast.makeText(
-            this,
-            "No countries found",
-            Toast.LENGTH_SHORT
-        )
+        currentToast = Toast.makeText(this, "No countries found", Toast.LENGTH_SHORT)
         currentToast?.show()
     }
 
@@ -170,9 +177,10 @@ class ListaPaises : AppCompatActivity() {
         val query = query.toString().trim()
         val region = c.region.trim()
         val name = c.name.trim()
-        val stringMatches = query.isBlank() ||
-                region.contains(query, ignoreCase = true) ||
-                name.contains(query, ignoreCase = true)
+        val stringMatches =
+                query.isBlank() ||
+                        region.contains(query, ignoreCase = true) ||
+                        name.contains(query, ignoreCase = true)
         val regionMatches = selectedRegion.matches(c)
         return stringMatches && regionMatches && c.name != "Israel"
     }

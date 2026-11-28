@@ -1,5 +1,6 @@
 package com.dam.passportapp
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -12,7 +13,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.dam.passportapp.database.AppDatabase
-import com.dam.passportapp.database.BookmarkDao
+import com.dam.passportapp.database.VisitedCountryDao
 import com.dam.passportapp.database.toEntity
 import com.dam.passportapp.databinding.ActivityDetallePaisBinding
 import com.dam.passportapp.model.CountryDetail
@@ -25,7 +26,7 @@ class DetallePais : AppCompatActivity() {
         const val EXTRA_CODE = "COUNTRY_CODE";
     }
     private lateinit var binding: ActivityDetallePaisBinding
-    private lateinit var bookmarkDao: BookmarkDao
+    private lateinit var visitedDao: VisitedCountryDao
     private var isBookmarked = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,14 +40,21 @@ class DetallePais : AppCompatActivity() {
             insets
         }
 
-        bookmarkDao = AppDatabase.getDatabase(this).bookmarkDao()
+        visitedDao = AppDatabase.getDatabase(this).visitedCountryDao()
 
         initUI()
         initListeners()
     }
 
     private fun initListeners() {
-
+        binding.tvHome.setOnClickListener {
+            val intent = Intent(this, ListaPaises::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            startActivity(intent)
+        }
+        binding.tvPassport.setOnClickListener {
+            startActivity(Intent(this, MiPasaporte::class.java))
+        }
     }
 
     private fun initUI() {
@@ -73,16 +81,16 @@ class DetallePais : AppCompatActivity() {
 
     fun initFavorite(countryDetail: CountryDetail) {
         lifecycleScope.launch {
-            isBookmarked = bookmarkDao.getBookmark(countryDetail.alpha2code) != null
+            isBookmarked = visitedDao.getVisited(countryDetail.alpha2code) != null
             updateBookmarkIcon()
             binding.fabBookmark.isVisible = true
         }
         binding.fabBookmark.setOnClickListener {
             lifecycleScope.launch {
                 if (isBookmarked) {
-                    bookmarkDao.delete(countryDetail.toEntity())
+                    visitedDao.delete(countryDetail.toEntity())
                 } else {
-                    bookmarkDao.insert(countryDetail.toEntity())
+                    visitedDao.insert(countryDetail.toEntity())
                 }
                 isBookmarked = !isBookmarked
                 updateBookmarkIcon()
