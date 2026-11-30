@@ -23,7 +23,7 @@ import java.text.NumberFormat
 class DetallePais : AppCompatActivity() {
 
     companion object {
-        const val EXTRA_CODE = "COUNTRY_CODE";
+        const val EXTRA_CODE = "COUNTRY_CODE"
     }
     private lateinit var binding: ActivityDetallePaisBinding
     private lateinit var visitedDao: VisitedCountryDao
@@ -66,12 +66,12 @@ class DetallePais : AppCompatActivity() {
 
         if (code == null) {
             Log.d("PASSPORTAPP", "DetallePais: No code")
-            return;
+            return
         }
 
         lifecycleScope.launch {
             try {
-                var countryDetail = RetrofitClient.apiService.getCountry(code)
+                val countryDetail = RetrofitClient.apiService.getCountry(code)
                 showData(countryDetail)
                 initFavorite(countryDetail)
             } catch (e: Exception) {

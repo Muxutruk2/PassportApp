@@ -30,7 +30,6 @@ class ListaPaises : AppCompatActivity() {
     private lateinit var binding: ListaPaisesBinding
     private lateinit var adapter: CountryAdapter
     var countryList: List<Country> = emptyList()
-    var bookmarkedCountries: List<String> = emptyList()
     var selectedRegion: FilterRegion = FilterRegion.Todas
 
     private var noResultsJob: Job? = null

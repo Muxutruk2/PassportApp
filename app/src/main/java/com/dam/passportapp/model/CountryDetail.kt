@@ -8,7 +8,7 @@ data class CountryDetail(
     val flags: Flags,
     val name: String,
     val nativeName: String,
-    val capital: String,
+    val capital: String?,
     val region: String,
     val subregion: String,
     val population: Long,
