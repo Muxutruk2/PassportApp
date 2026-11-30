@@ -55,6 +55,10 @@ class DetallePais : AppCompatActivity() {
         binding.tvPassport.setOnClickListener {
             startActivity(Intent(this, MiPasaporte::class.java))
         }
+        binding.buttonPlan.setOnClickListener {
+            val intent = Intent(this, PlanificadorViaje::class.java)
+            startActivity(intent)
+        }
     }
 
     private fun initUI() {
