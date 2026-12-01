@@ -14,5 +14,5 @@ data class CountryDetail(
     val population: Long,
     val area: Double,
     val languages: List<Language>,
-    val currencies: List<Currency>
+    val currencies: List<Currency>?
 )
