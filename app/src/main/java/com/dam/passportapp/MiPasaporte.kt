@@ -41,8 +41,25 @@ class MiPasaporte : AppCompatActivity() {
         visitedDao = AppDatabase.getDatabase(this).visitedCountryDao()
 
         initUI()
+        initNavigation()
         initListeners()
         initVisited()
+    }
+
+    private fun initListeners() {
+
+    }
+
+    private fun initNavigation() {
+        binding.tvHome.setOnClickListener {
+            val intent = Intent(this, ListaPaises::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            startActivity(intent)
+        }
+
+        binding.tvQuiz.setOnClickListener { startActivity(Intent(this, QuizBanderas::class.java)) }
+
+        binding.tvSettings.setOnClickListener { startActivity(Intent(this, Ajustes::class.java)) }
     }
 
     private fun initUI() {
@@ -53,14 +70,6 @@ class MiPasaporte : AppCompatActivity() {
         )
         binding.rvVisited.layoutManager = LinearLayoutManager(this)
         binding.rvVisited.adapter = adapter
-    }
-
-    private fun initListeners() {
-        binding.tvHome.setOnClickListener {
-            val intent = Intent(this, ListaPaises::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-            startActivity(intent)
-        }
     }
 
     private fun initVisited() {

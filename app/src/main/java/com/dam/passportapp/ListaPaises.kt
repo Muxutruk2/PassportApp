@@ -13,21 +13,26 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.dam.passportapp.adapter.CountryAdapter
 import com.dam.passportapp.database.AppDatabase
 import com.dam.passportapp.database.VisitedCountryDao
 import com.dam.passportapp.database.toEntity
-import com.dam.passportapp.databinding.ListaPaisesBinding
+import com.dam.passportapp.datastore.dataStore
 import com.dam.passportapp.model.Country
 import com.dam.passportapp.model.FilterRegion
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.recyclerview.widget.GridLayoutManager
+import com.dam.passportapp.datastore.PreferenceKeys
+import com.dam.passportapp.datastore.dataStore
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
+import com.dam.passportapp.databinding.ActivityListaPaisesBinding
 
 class ListaPaises : AppCompatActivity() {
-    private lateinit var binding: ListaPaisesBinding
+    private lateinit var binding: ActivityListaPaisesBinding
     private lateinit var adapter: CountryAdapter
     var countryList: List<Country> = emptyList()
     var selectedRegion: FilterRegion = FilterRegion.Todas
@@ -38,7 +43,7 @@ class ListaPaises : AppCompatActivity() {
     private lateinit var visitedDao: VisitedCountryDao
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        binding = ListaPaisesBinding.inflate(layoutInflater)
+        binding = ActivityListaPaisesBinding.inflate(layoutInflater)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(binding.root)
@@ -51,8 +56,20 @@ class ListaPaises : AppCompatActivity() {
         visitedDao = AppDatabase.getDatabase(this).visitedCountryDao()
 
         initUI()
+        initNavigation()
         initListeners()
         initBookmarks()
+        initColumns()
+    }
+
+    private fun initNavigation() {
+        binding.tvPassport.setOnClickListener {
+            startActivity(Intent(this, MiPasaporte::class.java))
+        }
+
+        binding.tvQuiz.setOnClickListener { startActivity(Intent(this, QuizBanderas::class.java)) }
+
+        binding.tvSettings.setOnClickListener { startActivity(Intent(this, Ajustes::class.java)) }
     }
 
     private fun initBookmarks() {
@@ -72,7 +89,7 @@ class ListaPaises : AppCompatActivity() {
                         onCountryClicked = ::onCountryClicked
                 )
 
-        binding.rvCountries.layoutManager = LinearLayoutManager(this)
+        binding.rvCountries.layoutManager = GridLayoutManager(this, PreferenceKeys.DEFAULT_COLUMNS)
         binding.rvCountries.adapter = adapter
         binding.progressBar.visibility = View.VISIBLE
 
@@ -86,6 +103,19 @@ class ListaPaises : AppCompatActivity() {
                 Log.d("PASSPORTAPP", e.toString())
             }
             binding.progressBar.visibility = View.GONE
+        }
+    }
+
+    private fun initColumns() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                dataStore.data
+                    .map { it[PreferenceKeys.COLUMNS] ?: PreferenceKeys.DEFAULT_COLUMNS }
+                    .distinctUntilChanged()
+                    .collect { columns ->
+                        (binding.rvCountries.layoutManager as GridLayoutManager).spanCount = columns
+                    }
+            }
         }
     }
 
@@ -107,15 +137,11 @@ class ListaPaises : AppCompatActivity() {
         startActivity(intent)
     }
 
+
+
     private fun initListeners() {
         val chipGroup = binding.cgRegiones
         val search = binding.svSearch
-
-        binding.tvPassport.setOnClickListener {
-            startActivity(Intent(this, MiPasaporte::class.java))
-        }
-
-        binding.tvQuiz.setOnClickListener { startActivity(Intent(this, QuizBanderas::class.java)) }
 
         chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
             val selectedId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener

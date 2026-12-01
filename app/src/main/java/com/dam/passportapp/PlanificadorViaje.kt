@@ -52,8 +52,25 @@ class PlanificadorViaje : AppCompatActivity() {
             insets
         }
 
+        initNavigation()
         initUI()
         initListeners()
+    }
+
+    private fun initNavigation() {
+        binding.tvHome.setOnClickListener {
+            val intent = Intent(this, ListaPaises::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            startActivity(intent)
+        }
+
+        binding.tvPassport.setOnClickListener {
+            startActivity(Intent(this, MiPasaporte::class.java))
+        }
+
+        binding.tvQuiz.setOnClickListener { startActivity(Intent(this, QuizBanderas::class.java)) }
+
+        binding.tvSettings.setOnClickListener { startActivity(Intent(this, Ajustes::class.java)) }
     }
 
     private fun initUI() {
@@ -63,21 +80,12 @@ class PlanificadorViaje : AppCompatActivity() {
 
         binding.tvTrip.text = getString(R.string.trip_to, countryName)
         binding.tvRegionInfo.text =
-            getString(R.string.region_price_info, region, formatMultiplier(multiplier))
+            getString(R.string.region_with_multiplier, region, formatMultiplier(multiplier))
         binding.tvDaysValue.text = binding.sbDays.progress.toString()
         binding.tvTravelersValue.text = binding.sbTravelers.progress.toString()
     }
 
     private fun initListeners() {
-        binding.tvHome.setOnClickListener {
-            val intent = Intent(this, ListaPaises::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-            startActivity(intent)
-        }
-        binding.tvPassport.setOnClickListener {
-            startActivity(Intent(this, MiPasaporte::class.java))
-        }
-
         binding.sbDays.onValueChanged { binding.tvDaysValue.text = it.toString() }
         binding.sbTravelers.onValueChanged { binding.tvTravelersValue.text = it.toString() }
 

@@ -1,5 +1,6 @@
 package com.dam.passportapp
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -9,14 +10,17 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.lifecycleScope
 import androidx.transition.Visibility
 import com.bumptech.glide.Glide
 import com.dam.passportapp.databinding.ActivityQuizBanderasBinding
-import com.dam.passportapp.datastore.RecordDataStore
+import com.dam.passportapp.datastore.PreferenceKeys
+import com.dam.passportapp.datastore.dataStore
 import com.dam.passportapp.model.QuizCountry
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 data class QuizQuestion(
     val correctCountry: QuizCountry,
@@ -26,7 +30,7 @@ data class QuizQuestion(
 
 class QuizBanderas : AppCompatActivity() {
     companion object {
-        private val  NUM_QUESTIONS = 10
+        private const val  NUM_QUESTIONS = 10
     }
 
     private lateinit var questions: List<QuizQuestion>
@@ -35,7 +39,6 @@ class QuizBanderas : AppCompatActivity() {
 
     private var questionCount = 0
     private var correct = 0
-    private lateinit var recordDataStore: RecordDataStore
 
     override fun onCreate(savedInstanceState: Bundle?) {
         binding = ActivityQuizBanderasBinding.inflate(layoutInflater)
@@ -48,10 +51,23 @@ class QuizBanderas : AppCompatActivity() {
             insets
         }
 
-        recordDataStore = RecordDataStore(this)
-
         initUI()
+        initNavigation()
         initListeners()
+    }
+
+    private fun initNavigation() {
+        binding.tvHome.setOnClickListener {
+            val intent = Intent(this, ListaPaises::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            startActivity(intent)
+        }
+
+        binding.tvPassport.setOnClickListener {
+            startActivity(Intent(this, MiPasaporte::class.java))
+        }
+
+        binding.tvSettings.setOnClickListener { startActivity(Intent(this, Ajustes::class.java)) }
     }
 
     private fun initUI() {
@@ -161,9 +177,11 @@ class QuizBanderas : AppCompatActivity() {
             binding.buttonNext.isEnabled = true
 
             lifecycleScope.launch {
-                val currentRecord = recordDataStore.recordScore.first()
+                val currentRecord = dataStore.data.first()[PreferenceKeys.BEST_QUIZ_SCORE] ?: 0;
                 if (correct > currentRecord) {
-                    recordDataStore.saveRecordScore(correct)
+                    dataStore.edit {
+                        it[PreferenceKeys.BEST_QUIZ_SCORE] = correct
+                    }
                     Toast.makeText(
                         this@QuizBanderas,
                         getString(R.string.quiz_new_record, correct),
@@ -173,7 +191,7 @@ class QuizBanderas : AppCompatActivity() {
             }
         } else {
             lifecycleScope.launch {
-                kotlinx.coroutines.delay(1500L)
+                kotlinx.coroutines.delay(1500L.milliseconds)
 
                 binding.buttonPlayAgain.visibility = View.VISIBLE
 

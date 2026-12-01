@@ -30,52 +30,72 @@
             <TextView
                 android:id="@+id/tvTitle"
                 style="@style/titulo"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@string/app_name"
-                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <ImageView
+            <TextView
                 android:id="@+id/tvHome"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:contentDescription="@string/home_alt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="?attr/selectableItemBackground"
+                android:paddingVertical="4dp"
+                android:text="@string/home"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/tvPassport"
-                app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/home" />
+                app:layout_constraintHorizontal_chainStyle="spread_inside"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvTitle" />
 
-            <ImageView
+            <TextView
                 android:id="@+id/tvPassport"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:contentDescription="@string/passport_alt"
-                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingVertical="4dp"
+                android:text="@string/passport"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                app:layout_constraintBottom_toBottomOf="@id/tvHome"
                 app:layout_constraintEnd_toStartOf="@id/tvQuiz"
-                app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/bookmark_inactive" />
+                app:layout_constraintStart_toEndOf="@id/tvHome"
+                app:layout_constraintTop_toTopOf="@id/tvHome" />
 
-            <ImageView
+            <TextView
                 android:id="@+id/tvQuiz"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:contentDescription="@string/quiz_alt"
-                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingVertical="4dp"
+                android:text="@string/quiz"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                app:layout_constraintBottom_toBottomOf="@id/tvHome"
                 app:layout_constraintEnd_toStartOf="@id/tvSettings"
-                app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/quiz" />
+                app:layout_constraintStart_toEndOf="@id/tvPassport"
+                app:layout_constraintTop_toTopOf="@id/tvHome" />
 
-            <ImageView
+            <TextView
                 android:id="@+id/tvSettings"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:contentDescription="@string/settings_alt"
-                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingVertical="4dp"
+                android:text="@string/settings"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                app:layout_constraintBottom_toBottomOf="@id/tvHome"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/settings" />
+                app:layout_constraintStart_toEndOf="@id/tvQuiz"
+                app:layout_constraintTop_toTopOf="@id/tvHome" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

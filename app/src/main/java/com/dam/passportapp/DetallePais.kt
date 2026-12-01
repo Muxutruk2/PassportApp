@@ -42,20 +42,29 @@ class DetallePais : AppCompatActivity() {
         }
 
         visitedDao = AppDatabase.getDatabase(this).visitedCountryDao()
-
+        initNavigation()
         initUI()
         initListeners()
     }
 
-    private fun initListeners() {
+    private fun initNavigation() {
         binding.tvHome.setOnClickListener {
             val intent = Intent(this, ListaPaises::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
             startActivity(intent)
         }
+
         binding.tvPassport.setOnClickListener {
             startActivity(Intent(this, MiPasaporte::class.java))
         }
+
+        binding.tvQuiz.setOnClickListener { startActivity(Intent(this, QuizBanderas::class.java)) }
+
+        binding.tvSettings.setOnClickListener { startActivity(Intent(this, Ajustes::class.java)) }
+    }
+
+
+    private fun initListeners() {
         binding.buttonPlan.setOnClickListener {
             val intent = Intent(this, PlanificadorViaje::class.java)
             intent.putExtra(PlanificadorViaje.EXTRA_COUNTRY_NAME, countryDetail.name)

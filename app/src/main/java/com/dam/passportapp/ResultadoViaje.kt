@@ -45,19 +45,26 @@ class ResultadoViaje : AppCompatActivity() {
 
         initUI()
         initListeners()
+        initNavigation()
     }
 
-    private fun initListeners() {
+    private fun initNavigation() {
         binding.tvHome.setOnClickListener {
             val intent = Intent(this, ListaPaises::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
             startActivity(intent)
         }
+
         binding.tvPassport.setOnClickListener {
             startActivity(Intent(this, MiPasaporte::class.java))
         }
 
-        // Back to the planner, which keeps the values the user chose
+        binding.tvQuiz.setOnClickListener { startActivity(Intent(this, QuizBanderas::class.java)) }
+
+        binding.tvSettings.setOnClickListener { startActivity(Intent(this, Ajustes::class.java)) }
+    }
+
+    private fun initListeners() {
         binding.btnRecalculate.setOnClickListener { finish() }
     }
 
