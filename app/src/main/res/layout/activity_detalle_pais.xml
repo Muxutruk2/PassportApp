@@ -297,7 +297,7 @@
             android:layout_gravity="center"
             android:contentDescription="@string/bookmark_alt"
             android:visibility="gone"
-            app:layout_constraintBottom_toTopOf="@+id/button"
+            app:layout_constraintBottom_toTopOf="@+id/buttonPlan"
             app:layout_constraintEnd_toEndOf="parent"
             app:srcCompat="@drawable/bookmark_inactive" />
 
