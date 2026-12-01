@@ -132,7 +132,7 @@ class DetallePais : AppCompatActivity() {
         binding.tvPopulation.text = getString(R.string.population, c.population)
         binding.tvArea.text = getString(R.string.area, formattedNumber)
         binding.tvLanguages.text = c.languages.joinToString { l -> l.name }
-        binding.tvCurrencies.text = c.currencies.joinToString { c -> "${c.name} (${c.symbol})" }
+        binding.tvCurrencies.text = c.currencies?.joinToString { c -> "${c.name} (${c.symbol})" } ?: "No tiene monedas"
     }
 
 

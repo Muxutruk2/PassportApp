@@ -62,4 +62,10 @@
     <string name="breakdown_label">Desglose</string>
     <string name="style_short_label">Estilo</string>
     <string name="breakdown_title">Desglose</string>
+    <string name="question_out_of">Pregunta %1$d de %2$d</string>
+    <string name="quiz_correct_count">Aciertos: %1$d</string>
+    <string name="quiz_question_title">De qué país es esta bandera?</string>
+    <string name="quiz_next_button">Siguiente</string>
+    <string name="quiz_finished_message">Quiz terminado! Puntuación: %1$d / %2$d</string>
+    <string name="quiz_play_again_button">Nueva partida</string>
 </resources>

@@ -115,6 +115,8 @@ class ListaPaises : AppCompatActivity() {
             startActivity(Intent(this, MiPasaporte::class.java))
         }
 
+        binding.tvQuiz.setOnClickListener { startActivity(Intent(this, QuizBanderas::class.java)) }
+
         chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
             val selectedId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
             selectedRegion =
