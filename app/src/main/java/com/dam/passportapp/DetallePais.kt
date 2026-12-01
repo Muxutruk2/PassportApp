@@ -27,6 +27,7 @@ class DetallePais : AppCompatActivity() {
     }
     private lateinit var binding: ActivityDetallePaisBinding
     private lateinit var visitedDao: VisitedCountryDao
+    private lateinit var countryDetail: CountryDetail
     private var isBookmarked = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,6 +58,8 @@ class DetallePais : AppCompatActivity() {
         }
         binding.buttonPlan.setOnClickListener {
             val intent = Intent(this, PlanificadorViaje::class.java)
+            intent.putExtra(PlanificadorViaje.EXTRA_COUNTRY_NAME, countryDetail.name)
+            intent.putExtra(PlanificadorViaje.EXTRA_COUNTRY_REGION, countryDetail.region)
             startActivity(intent)
         }
     }
@@ -71,7 +74,7 @@ class DetallePais : AppCompatActivity() {
 
         lifecycleScope.launch {
             try {
-                val countryDetail = RetrofitClient.apiService.getCountry(code)
+                countryDetail = RetrofitClient.apiService.getCountry(code)
                 showData(countryDetail)
                 initFavorite(countryDetail)
             } catch (e: Exception) {
