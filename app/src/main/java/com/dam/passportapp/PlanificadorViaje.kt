@@ -16,7 +16,6 @@ class PlanificadorViaje : AppCompatActivity() {
         const val EXTRA_COUNTRY_NAME = "COUNTRY_NAME"
         const val EXTRA_COUNTRY_REGION = "COUNTRY_REGION"
 
-        // Invented prices for the challenge (per person and day)
         const val PRICE_BACKPACKER = 50
         const val PRICE_STANDARD = 100
         const val PRICE_LUXURY = 250
@@ -24,7 +23,6 @@ class PlanificadorViaje : AppCompatActivity() {
 
         private val SPANISH: Locale = Locale.forLanguageTag("es-ES")
 
-        // Region names are the ones the API returns (English)
         fun regionMultiplier(region: String): Double = when (region) {
             "Africa" -> 0.8
             "Asia" -> 0.9
