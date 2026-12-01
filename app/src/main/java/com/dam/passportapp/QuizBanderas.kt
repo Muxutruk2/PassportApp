@@ -12,7 +12,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.lifecycleScope
-import androidx.transition.Visibility
 import com.bumptech.glide.Glide
 import com.dam.passportapp.databinding.ActivityQuizBanderasBinding
 import com.dam.passportapp.datastore.PreferenceKeys
@@ -35,7 +34,7 @@ class QuizBanderas : AppCompatActivity() {
 
     private lateinit var questions: List<QuizQuestion>
     private lateinit var quizCountries: List<QuizCountry>
-    private lateinit var binding: ActivityQuizBanderasBinding;
+    private lateinit var binding: ActivityQuizBanderasBinding
 
     private var questionCount = 0
     private var correct = 0
@@ -177,7 +176,7 @@ class QuizBanderas : AppCompatActivity() {
             binding.buttonNext.isEnabled = true
 
             lifecycleScope.launch {
-                val currentRecord = dataStore.data.first()[PreferenceKeys.BEST_QUIZ_SCORE] ?: 0;
+                val currentRecord = dataStore.data.first()[PreferenceKeys.BEST_QUIZ_SCORE] ?: 0
                 if (correct > currentRecord) {
                     dataStore.edit {
                         it[PreferenceKeys.BEST_QUIZ_SCORE] = correct

@@ -126,6 +126,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvQuestionCount"
+            android:contentDescription="@string/quiz_flag_alt"
             tools:layout_height="200dp"
             android:layout_marginTop="15dp"
             />

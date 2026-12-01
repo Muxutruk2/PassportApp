@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">PassportApp</string>
-    <string name="app_title">Passport App</string>
     <string name="everything_filter">Todas</string>
     <string name="europe_filter">Europa</string>
     <string name="asia_filter">Asia</string>
@@ -15,10 +14,7 @@
     <string name="area_label">Superficie</string>
     <string name="languages_label">Idiomas</string>
     <string name="currencies_label">Monedas</string>
-    <string name="home_alt">Ir a la página principal</string>
     <string name="passport_alt">Mi pasaporte</string>
-    <string name="quiz_alt">Jugar al quiz de países</string>
-    <string name="settings_alt">Configuracíon</string>
     <string name="population">%1$d habitantes</string>
     <string name="area">%1$s km²</string>
     <string name="bookmark_remove">Quitar de marcadores</string>
@@ -58,8 +54,6 @@
     <string name="category_moderate">Viaje moderado</string>
     <string name="category_big">Viaje caro</string>
     <string name="region_with_multiplier">%1$s (×%2$s)</string>
-    <string name="breakdown_label">Desglose</string>
-    <string name="style_short_label">Estilo</string>
     <string name="breakdown_title">Desglose</string>
     <string name="question_out_of">Pregunta %1$d de %2$d</string>
     <string name="quiz_correct_count">Aciertos: %1$d</string>
@@ -88,4 +82,5 @@
     <string name="passport">Pasaporte</string>
     <string name="quiz">Quiz</string>
     <string name="settings">Configuración</string>
+    <string name="quiz_flag_alt">Bandera para el quiz</string>
 </resources>

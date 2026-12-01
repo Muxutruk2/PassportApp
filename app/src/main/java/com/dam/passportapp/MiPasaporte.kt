@@ -42,12 +42,7 @@ class MiPasaporte : AppCompatActivity() {
 
         initUI()
         initNavigation()
-        initListeners()
         initVisited()
-    }
-
-    private fun initListeners() {
-
     }
 
     private fun initNavigation() {
