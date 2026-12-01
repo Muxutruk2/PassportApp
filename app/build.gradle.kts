@@ -42,11 +42,13 @@ configurations.all {
 }
 
 dependencies {
-    implementation("androidx.room:room-runtime:2.8.5")
-    ksp("androidx.room:room-compiler:2.8.5")
+    implementation(libs.androidx.datastore)
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.retrofit)
-    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation(libs.converter.gson)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.gridlayout)
     implementation(libs.glide)
     implementation(libs.androidx.activity.ktx)

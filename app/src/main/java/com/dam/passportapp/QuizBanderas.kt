@@ -13,7 +13,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.transition.Visibility
 import com.bumptech.glide.Glide
 import com.dam.passportapp.databinding.ActivityQuizBanderasBinding
+import com.dam.passportapp.datastore.RecordDataStore
 import com.dam.passportapp.model.QuizCountry
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 data class QuizQuestion(
@@ -33,6 +35,7 @@ class QuizBanderas : AppCompatActivity() {
 
     private var questionCount = 0
     private var correct = 0
+    private lateinit var recordDataStore: RecordDataStore
 
     override fun onCreate(savedInstanceState: Bundle?) {
         binding = ActivityQuizBanderasBinding.inflate(layoutInflater)
@@ -44,6 +47,8 @@ class QuizBanderas : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        recordDataStore = RecordDataStore(this)
 
         initUI()
         initListeners()
@@ -154,6 +159,18 @@ class QuizBanderas : AppCompatActivity() {
 
         if (questionCount < questions.size) {
             binding.buttonNext.isEnabled = true
+
+            lifecycleScope.launch {
+                val currentRecord = recordDataStore.recordScore.first()
+                if (correct > currentRecord) {
+                    recordDataStore.saveRecordScore(correct)
+                    Toast.makeText(
+                        this@QuizBanderas,
+                        getString(R.string.quiz_new_record, correct),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
         } else {
             lifecycleScope.launch {
                 kotlinx.coroutines.delay(1500L)
